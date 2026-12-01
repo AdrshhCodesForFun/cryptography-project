@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block body %}
+<header><h1>Authentication audit log</h1><p>Review and export security events. Date filters use UTC.</p></header>
+<section class="panel">
+<form method="get" class="filters">
+<label>Username<input name="username" value="{{ request.args.get('username','') }}" maxlength="64"></label>
+<label>Search<input name="q" value="{{ request.args.get('q','') }}" maxlength="128"></label>
+<label>Event<select name="event"><option value="">All events</option>{% for event in events %}<option value="{{ event }}"{% if request.args.get('event') == event %} selected{% endif %}>{{ event|replace('_',' ')|title }}</option>{% endfor %}</select></label>
+<label>Start<input type="date" name="start" value="{{ request.args.get('start','') }}"></label>
+<label>End<input type="date" name="end" value="{{ request.args.get('end','') }}"></label>
+<button>Apply filters</button><button formaction="{{ url_for('audit_csv') }}" class="secondary">Export CSV</button>
+</form>
+{% set admin_table = true %}{% include "events_table.html" %}
+{% include "pagination.html" %}
+</section>
+{% endblock %}

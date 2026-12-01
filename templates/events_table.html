@@ -1,0 +1,5 @@
+<div class="table"><table><thead><tr><th>Time</th>{% if admin_table %}<th>Username</th>{% endif %}<th>Event</th><th>Description</th>{% if admin_table %}<th>Source IP</th><th>Administrator</th>{% endif %}</tr></thead><tbody>
+{% for row in (rows if admin_table else recent) %}
+<tr><td data-time="{{ row.timestamp }}">{{ row.timestamp|utc }}</td>{% if admin_table %}<td>{{ row.username or 'Unknown' }}</td>{% endif %}<td><span class="event" data-event="{{ row.event_type }}">{{ row.event_type|replace('_',' ')|title }}</span></td><td>{{ row.description }}</td>{% if admin_table %}<td>{{ row.ip_address or '-' }}</td><td>{{ row.actor or '-' }}</td>{% endif %}</tr>
+{% else %}<tr><td colspan="{{ 6 if admin_table else 3 }}">No events match this view.</td></tr>{% endfor %}
+</tbody></table></div>

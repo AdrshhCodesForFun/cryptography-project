@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Request error{% endblock %}
+{% block body %}<header><h1>Request error {{ code }}</h1><p>{{ message }}</p></header><a href="{{ url_for('index') }}">Return to AuthGuard</a>{% endblock %}

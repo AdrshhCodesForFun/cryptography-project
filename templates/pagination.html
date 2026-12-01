@@ -1,0 +1,5 @@
+{% set params = {} %}
+{% for key in ('q','status','event','start','end','username') if key in request.args %}
+{% set unused = params.update({key: request.args[key]}) %}
+{% endfor %}
+<div class="pagination">{% if page > 1 %}<a href="{{ url_for(request.endpoint, page=page-1, **params) }}">Previous</a>{% endif %}<span>Page {{ page }}</span>{% if more %}<a href="{{ url_for(request.endpoint, page=page+1, **params) }}">Next</a>{% endif %}</div>

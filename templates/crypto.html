@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Cryptography lab{% endblock %}
+{% block body %}
+<header><h1>Cryptography lab</h1><p>Explore password derivation using synthetic credentials.</p></header>
+<div class="metrics"><article><small>Algorithm</small><strong>PBKDF2-HMAC-SHA256</strong></article><article><small>Iterations</small><strong>600,000</strong></article><article><small>Random salt</small><strong>16 bytes / 128 bits</strong></article><article><small>Derived hash</small><strong>32 bytes / 256 bits</strong></article></div>
+<section class="panel prose"><h2>From password to verifier</h2>
+<p>A cryptographic random generator creates a unique salt for each account. PBKDF2 combines the password and salt and repeatedly applies HMAC-SHA256. The work factor increases the cost per offline guess, and independent salts prevent reuse of the same precomputed results across accounts.</p>
+<p>Password verification recomputes the verifier instead of decrypting a stored password. A constant-time digest comparison reduces leakage from the comparison itself. Three consecutive failures lock the account under the configured policy.</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Run synthetic demonstration</button></form>
+{% if example %}
+<dl class="demo"><dt>Sample password</dt><dd>{{ example[0] }}</dd><dt>Salt A</dt><dd><code>{{ example[1] }}</code></dd><dt>Registration hash A</dt><dd><code>{{ example[3] }}</code></dd><dt>Salt B</dt><dd><code>{{ example[2] }}</code></dd><dt>Registration hash B</dt><dd><code>{{ example[4] }}</code></dd><dt>Candidate hash using salt A</dt><dd><code>{{ example[5] }}</code></dd><dt>Constant-time comparison</dt><dd class="success">{{ 'Match' if example[6] else 'Mismatch' }}</dd></dl>
+{% endif %}
+</section>
+{% endblock %}

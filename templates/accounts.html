@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Accounts{% endblock %}
+{% block body %}
+<header><h1>Accounts</h1><p>Review lockouts and recover access.</p></header>
+<section class="panel">
+{% if request.args.get('recovered') %}<p class="notice success">Account recovery recorded.</p>{% endif %}
+<form method="get" class="filters">
+<label>Username<input name="q" value="{{ request.args.get('q','') }}" maxlength="64"></label>
+<label>Status<select name="status"><option value="">All</option>{% for value in ('active','locked') %}<option value="{{ value }}"{% if request.args.get('status') == value %} selected{% endif %}>{{ value|title }}</option>{% endfor %}</select></label>
+<button>Apply filters</button></form>
+<div class="table"><table><thead><tr><th>Username</th><th>Status</th><th>Failures</th><th>Created</th><th>Last login</th><th>Locked at</th><th>Expiry</th><th>Recovery</th></tr></thead><tbody>
+{% for row in rows %}<tr><td><strong>{{ row.username }}</strong><br><small>{{ row.role|title }}</small></td><td class="{{ 'danger' if row.is_locked else 'success' }}">{{ 'Locked' if row.is_locked else 'Active' }}</td><td>{{ row.failed_attempts }}/3</td>
+{% for field in ('created_at','last_login','locked_at','lockout_until') %}<td data-time="{{ row[field] or '' }}">{{ row[field]|utc }}</td>{% endfor %}
+<td>{% if row.failed_attempts or row.is_locked %}<form method="post" data-confirm="Reset failed attempts and restore access?" action="{{ url_for('recover',user_id=row.user_id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="secondary">{{ 'Unlock' if row.is_locked else 'Reset' }}</button></form>{% else %}-{% endif %}</td></tr>
+{% else %}<tr><td colspan="8">No accounts match the filters.</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "pagination.html" %}
+</section>
+{% endblock %}

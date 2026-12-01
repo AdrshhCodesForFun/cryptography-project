@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}My dashboard{% endblock %}
+{% block body %}
+<header><h1>Welcome, {{ g.user.full_name }}</h1><p>Review your own authentication activity.</p></header>
+<div class="metrics"><article><small>Account</small><strong>{{ g.user.username }}</strong></article><article><small>Last successful sign-in</small><strong data-time="{{ g.user.last_login }}">{{ g.user.last_login|utc }}</strong></article><article><small>Status</small><strong class="success">Active</strong></article></div>
+<section class="panel"><h2>Recent account activity</h2>{% include "events_table.html" %}</section>
+<section class="panel"><h2>Account protection</h2><p>Registered <span data-time="{{ g.user.created_at }}">{{ g.user.created_at|utc }}</span>.</p><p>Three incorrect passwords lock the account. {% if config.LOCKOUT_POLICY == 'temporary' %}The lock expires after {{ config.LOCKOUT_SECONDS }} seconds.{% else %}An administrator must restore access.{% endif %}</p><p>Your password is stored as a salted PBKDF2 verifier. <a href="{{ url_for('crypto') }}">Explore how verification works</a>.</p></section>
+{% endblock %}

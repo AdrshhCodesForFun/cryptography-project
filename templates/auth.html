@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set heading = {'login':'Sign in','admin':'Administrator sign-in','register':'Create an account'}[mode] %}
+{% block title %}{{ heading }}{% endblock %}
+{% block body %}
+<header><h1>{{ heading }}</h1><p>{% if mode == 'admin' %}Access the security dashboard and account recovery controls.{% elif mode == 'register' %}Use a test account for the classroom demonstration.{% else %}Access your account and recent authentication activity.{% endif %}</p></header>
+<section class="panel form-panel">
+{% if feedback and feedback.blocked %}
+<div class="notice danger" role="alert"><strong>Sign-in paused for {{ feedback.username }}</strong>
+<p>{% if feedback.until %}Try again at <span data-time="{{ feedback.until }}">{{ feedback.until|utc }}</span>. <span data-countdown="{{ feedback.until }}"></span>{% else %}Contact an administrator to restore access.{% endif %}</p></div>
+<a href="{{ url_for(request.endpoint) }}">Check access again</a> &middot; <a href="{{ url_for(request.endpoint, switch=1) }}">Use another username</a>
+{% else %}
+{% if error %}<p class="notice danger" role="alert">{{ error }}</p>{% endif %}
+{% if request.args.get('registered') %}<p class="notice success" role="status">Account created. You can sign in now.</p>{% endif %}
+<form method="post" class="fields">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+{% if mode == 'register' %}<label>Full name<input name="name" maxlength="100" autocomplete="name" required></label>{% endif %}
+<label>Username<input name="username" value="{{ feedback.username if feedback else '' }}" maxlength="32" autocomplete="username" required></label>
+{% if mode == 'register' %}<small>Username pattern: <code>{{ config.USERNAME_PATTERN }}</code></small>{% endif %}
+<label for="password">Password</label>
+<div class="control-row"><input id="password" name="password" type="password" maxlength="256" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" {% if mode == 'register' %}minlength="15" data-strength{% endif %} required><button type="button" class="secondary" data-toggle="password">Show</button></div>
+{% if mode == 'register' %}
+<small id="strength" aria-live="polite">Use 15 to 256 characters. A long passphrase works well.</small>
+<meter id="strength-bar" min="0" max="3" value="0" aria-labelledby="strength"></meter>
+<label>Confirm password<input type="password" name="confirmation" maxlength="256" autocomplete="new-password" required></label>
+{% endif %}
+<button>{{ heading }}</button>
+</form>
+{% endif %}
+</section>
+{% endblock %}
