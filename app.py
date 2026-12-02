@@ -345,7 +345,7 @@ def create_app(overrides=None):
     def init_admin():
         username = click.prompt("Administrator username")
         name = click.prompt("Full name")
-        password = click.prompt("Password (at least 15 characters)", hide_input=True, confirmation_prompt=True)
+        password = click.prompt("Password (at least 8 characters)", hide_input=True, confirmation_prompt=True)
         result = register_user(app.config, name, username, password, password, admin=True)
         if not result.ok:
             raise click.ClickException(result.message)

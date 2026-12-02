@@ -17,9 +17,9 @@
 <label>Username<input name="username" value="{{ feedback.username if feedback else '' }}" maxlength="32" autocomplete="username" required></label>
 {% if mode == 'register' %}<small>Username pattern: <code>{{ config.USERNAME_PATTERN }}</code></small>{% endif %}
 <label for="password">Password</label>
-<div class="control-row"><input id="password" name="password" type="password" maxlength="256" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" {% if mode == 'register' %}minlength="15" data-strength{% endif %} required><button type="button" class="secondary" data-toggle="password">Show</button></div>
+<div class="control-row"><input id="password" name="password" type="password" maxlength="256" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" {% if mode == 'register' %}minlength="8" data-strength{% endif %} required><button type="button" class="secondary" data-toggle="password">Show</button></div>
 {% if mode == 'register' %}
-<small id="strength" aria-live="polite">Use 15 to 256 characters. A long passphrase works well.</small>
+<small id="strength" aria-live="polite">Use 8 to 256 characters. A long passphrase works well.</small>
 <meter id="strength-bar" min="0" max="3" value="0" aria-labelledby="strength"></meter>
 <label>Confirm password<input type="password" name="confirmation" maxlength="256" autocomplete="new-password" required></label>
 {% endif %}

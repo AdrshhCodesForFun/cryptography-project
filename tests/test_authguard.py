@@ -106,7 +106,8 @@ class IntegrationTests(unittest.TestCase):
         self.assertTrue(self.register().ok)
 
     def test_short_password(self):
-        self.assertFalse(self.register(password="short").ok)
+        self.assertFalse(self.register(password="abcdefg").ok)
+        self.assertTrue(self.register(password="abcdefgh").ok)
 
     def test_mismatched_confirmation(self):
         self.assertFalse(auth.register_user(self.config, "Test Person", "tester", PASSWORD, WRONG).ok)

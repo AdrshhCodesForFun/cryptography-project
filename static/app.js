@@ -19,15 +19,15 @@ if (password) {
     let level = 0;
     if (chars.length) {
       level = 1;
-      if (chars.length >= 15 && new Set(chars).size >= 6 && !common && !repeated) {
-        level = chars.length >= 22 ? 3 : 2;
+      if (chars.length >= 12 && new Set(chars).size >= 6 && !common && !repeated) {
+        level = chars.length >= 16 ? 3 : 2;
       }
     }
     const meter = document.getElementById("strength-bar");
     meter.value = level;
     meter.dataset.level = String(level);
     const labels = ["Enter a password", "Weak", "Medium", "Strong"];
-    document.getElementById("strength").textContent = `${labels[level]} · Use 15 to 256 characters.`;
+    document.getElementById("strength").textContent = `${labels[level]} · Use 8 to 256 characters.`;
   }
   password.addEventListener("input", updateStrength);
   updateStrength();

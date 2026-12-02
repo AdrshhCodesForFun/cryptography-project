@@ -18,6 +18,8 @@ Open [AuthGuard on localhost](http://127.0.0.1:8000/). Use **Administrator sign-
 
 Use the same protected environment secret across restarts if sessions should survive restarts. Without a configured key the app generates a process-local key for a one-process classroom run. `.env.example` lists settings to load into your environment. Before broader deployment, configure HTTPS, trusted hostnames, production serving and filesystem permissions. Set `AUTHGUARD_HTTPS=1` only when serving over HTTPS.
 
+Registration accepts passwords of 8 to 256 characters. The strength meter rates 8 to 11 characters as Weak. Varied passwords can reach Medium at 12 characters and Strong at 16. Recognized common and repeated patterns stay Weak.
+
 ## Lockout policies
 
 Permanent lockout is the default. An administrator can unlock a locked account or clear a nonzero failure counter. For a 10-minute lockout, set the following before launching either interface.

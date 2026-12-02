@@ -6,7 +6,7 @@ from database import connect
 from security import generate_salt, hash_password, verify_password
 
 MAX_ATTEMPTS = 3
-MIN_PASSWORD = 15
+MIN_PASSWORD = 8
 MAX_PASSWORD = 256
 DUMMY_SALT = generate_salt()
 DUMMY_HASH = "0" * 64
@@ -41,7 +41,7 @@ def register_user(config, name, username, password, confirmation, *, admin=False
     elif not valid_input(username, 32) or not re.fullmatch(config["USERNAME_PATTERN"], username):
         error = "Enter a username matching the displayed requirements."
     elif not valid_input(password, MAX_PASSWORD) or len(password) < MIN_PASSWORD:
-        error = "Use a password of 15 to 256 characters."
+        error = f"Use a password of {MIN_PASSWORD} to {MAX_PASSWORD} characters."
     elif password != confirmation:
         error = "Passwords do not match."
     else:
